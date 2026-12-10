@@ -11,17 +11,17 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('chatUser');
+    const saved = sessionStorage.getItem('chatUser');
     return saved ? JSON.parse(saved) : null;
   });
 
   const loginUser = (userData: User) => {
-    localStorage.setItem('chatUser', JSON.stringify(userData));
+    sessionStorage.setItem('chatUser', JSON.stringify(userData));
     setUser(userData);
   };
 
   const logoutUser = () => {
-    localStorage.removeItem('chatUser');
+    sessionStorage.removeItem('chatUser');
     setUser(null);
   };
 
