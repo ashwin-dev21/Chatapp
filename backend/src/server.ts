@@ -18,17 +18,22 @@ connectDB();
 const app = express();
 const server = http.createServer(app);
 
-// Remove trailing slash so CORS doesn't fail by accident
-const frontendUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/$/, '');
+const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
 
 const io = new Server(server, {
   cors: {
-    origin: frontendUrl,
+    origin: clientUrl,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true,
   },
 });
 
-app.use(cors({ origin: frontendUrl }));
+app.use(
+  cors({
+    origin: clientUrl,
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // Routes

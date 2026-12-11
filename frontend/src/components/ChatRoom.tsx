@@ -43,6 +43,21 @@ export const ChatRoom: React.FC = () => {
       ]);
     });
 
+    socket.on('user_leave', (data: { message: string; timestamp: string; stats?: ChatStats }) => {
+      if (data.stats) {
+        setStats(data.stats);
+      }
+      setMessages((prev) => [
+        ...prev,
+        {
+          senderName: 'System',
+          content: data.message,
+          createdAt: data.timestamp,
+          isSystem: true,
+        },
+      ]);
+    });
+
     socket.on('receive_message', (data: { message: ChatMessage; stats: ChatStats }) => {
       setStats(data.stats);
       setMessages((prev) => [...prev, data.message]);
