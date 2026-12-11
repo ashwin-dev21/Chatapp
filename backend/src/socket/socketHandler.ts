@@ -73,6 +73,11 @@ export const initializeSocket = (io: Server) => {
 
     socket.on('disconnect', () => {
       console.log(`User disconnected: ${username}`);
+      socket.broadcast.emit('user_leave', {
+        username,
+        message: `${username} disconnected`,
+        timestamp: new Date(),
+      });
     });
   });
 };
