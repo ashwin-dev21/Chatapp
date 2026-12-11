@@ -10,25 +10,25 @@ import { initializeSocket } from './socket/socketHandler';
 import dotenv from 'dotenv';
 import path from 'path';
 
-dotenv.config({
-  path: path.resolve(__dirname, '../.env')
-});
-
-
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config();
+
 connectDB();
 
 const app = express();
 const server = http.createServer(app);
 
+// Remove trailing slash so CORS doesn't fail by accident
+const frontendUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/$/, '');
+
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: frontendUrl,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
   },
 });
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: frontendUrl }));
 app.use(express.json());
 
 // Routes
